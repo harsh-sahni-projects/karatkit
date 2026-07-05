@@ -1,3 +1,3 @@
 # About Karatkit
 
-A tool helpful for complex business calculations
+A Progressive Web App (PWA) containing tools helpful for complex business calculations

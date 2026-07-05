@@ -5,6 +5,7 @@ export const KARAT_PURITY: Record<string, number> = {
   '21k': 21 / 24,
   '18k': 18 / 24,
   '14k': 14 / 24,
+	'916 Hallmark': 0.925
 }
 
 export type KaratKey = keyof typeof KARAT_PURITY
