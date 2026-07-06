@@ -47,7 +47,7 @@ function ResultRow({ r, scenario }: { r: MixResult; scenario: Scenario }) {
         <p className="text-xs text-gray-400 italic max-w-[55%] text-right">{r.note}</p>
       ) : (
         <p className={`text-base font-semibold ${valueClass}`}>
-          + {r.gramsToAdd} g
+          + {r.gramsToAdd} g <span className='font-thin text-sm'>{scenario === 'from995' ? 'silver' : 'gold'}</span>
         </p>
       )}
     </div>
@@ -57,7 +57,7 @@ function ResultRow({ r, scenario }: { r: MixResult; scenario: Scenario }) {
 export default function PurityMaker() {
   const [scenario, setScenario] = useState<Scenario>('from995')
   const [weight, setWeight] = useState('')
-  const [purityInput, setPurityInput] = useState('80')
+  const [purityInput, setPurityInput] = useState('')
 
   const results = useMemo<MixResult[]>(() => {
     const w = parseFloat(weight)
@@ -75,7 +75,9 @@ export default function PurityMaker() {
   return (
     <div className="p-4 max-w-md mx-auto">
       <h1 className="text-xl font-semibold text-gray-800 mb-1">916 Maker</h1>
-      <p className="text-sm text-gray-400 mb-5">Calculate gold to add for target karat</p>
+      <p className="text-sm text-gray-400 mb-5">
+				{scenario === "from995" ? 'Calculate silver to add for target karat' : 'Calculate 99.5% gold to add for target karat'}
+			</p>
 
       <div className="flex gap-2 mb-5">
         <ScenarioButton active={scenario === 'from995'} onClick={() => setScenario('from995')}>
@@ -107,7 +109,7 @@ export default function PurityMaker() {
 				{scenario === 'fromLower' && (
           <div>
             <label className="block text-sm font-medium text-gray-600 mb-1">
-              Current purity (%)
+              Purity (%) or टैंच
             </label>
             <input
               type="number"
