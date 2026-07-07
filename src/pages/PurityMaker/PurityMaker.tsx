@@ -4,58 +4,12 @@ import {
   pureGoldNeededFromLower,
   type MixResult,
 } from '../../utils/purityMix'
+import { Scenario } from './PurityMaker.constants'
+import ScenarioButton from './components/ScenarioButton'
+import ResultRow from './components/ResultRow'
 
-type Scenario = 'from995' | 'fromLower'
-
-function ScenarioButton({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean
-  onClick: () => void
-  children: React.ReactNode
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`flex-1 rounded-xl px-3 py-2.5 text-sm font-medium border transition-colors ${
-        active
-          ? 'bg-yellow-50 border-yellow-500 text-yellow-700'
-          : 'bg-white border-gray-200 text-gray-500'
-      }`}
-    >
-      {children}
-    </button>
-  )
-}
-
-function ResultRow({ r, scenario }: { r: MixResult; scenario: Scenario }) {
-  const isUnavailable = !!r.note
-  const valueClass =
-    scenario === 'fromLower'
-      ? 'text-yellow-700'
-      : 'text-slate-500'
-  return (
-    <div className="flex items-center justify-between bg-white rounded-xl border border-gray-200 px-4 py-3">
-      <div>
-        <p className="text-sm font-medium text-gray-800">{r.targetLabel}</p>
-        <p className="text-xs text-gray-400">{(r.targetPurity * 100).toFixed(2)}%</p>
-      </div>
-      {isUnavailable ? (
-        <p className="text-xs text-gray-400 italic max-w-[55%] text-right">{r.note}</p>
-      ) : (
-        <p className={`text-base font-semibold ${valueClass}`}>
-          + {r.gramsToAdd} g <span className='font-thin text-sm'>{scenario === 'from995' ? 'copper' : 'gold'}</span>
-        </p>
-      )}
-    </div>
-  )
-}
-
-export default function PurityMaker() {
-  const [scenario, setScenario] = useState<Scenario>('from995')
+const PurityMaker = () => {
+  const [scenario, setScenario] = useState<Scenario>(Scenario.FROM_995)
   const [weight, setWeight] = useState('')
   const [purityInput, setPurityInput] = useState('')
 
@@ -63,7 +17,7 @@ export default function PurityMaker() {
     const w = parseFloat(weight)
     if (!w || w <= 0) return []
 
-    if (scenario === 'from995') {
+    if (scenario === Scenario.FROM_995) {
       return fillerNeededFrom995(w)
     }
 
@@ -76,14 +30,14 @@ export default function PurityMaker() {
     <div className="p-4 max-w-md mx-auto">
       <h1 className="text-xl font-semibold text-gray-800 mb-1">916 Maker</h1>
       <p className="text-sm text-gray-400 mb-5">
-				{scenario === "from995" ? 'Calculate copper to add for target karat' : 'Calculate gold to add for target karat'}
+				{scenario === Scenario.FROM_995 ? 'Calculate copper to add for target karat' : 'Calculate gold to add for target karat'}
 			</p>
 
       <div className="flex gap-2 mb-5">
-        <ScenarioButton active={scenario === 'from995'} onClick={() => setScenario('from995')}>
+        <ScenarioButton active={scenario === Scenario.FROM_995} onClick={() => setScenario(Scenario.FROM_995)}>
           From Pure Gold
         </ScenarioButton>
-        <ScenarioButton active={scenario === 'fromLower'} onClick={() => setScenario('fromLower')}>
+        <ScenarioButton active={scenario === Scenario.FROM_LOWER} onClick={() => setScenario(Scenario.FROM_LOWER)}>
           From lower purity gold
         </ScenarioButton>
       </div>
@@ -93,7 +47,7 @@ export default function PurityMaker() {
         <div>
           
 					<label className="block text-sm font-medium text-gray-600 mb-1">
-            {scenario === "from995" ? 'Enter weight of Pure Gold (g)' : 'Enter weight of lower purity gold (g)'}
+            {scenario === Scenario.FROM_995 ? 'Enter weight of Pure Gold (g)' : 'Enter weight of lower purity gold (g)'}
           </label>
 					
           <input
@@ -105,7 +59,7 @@ export default function PurityMaker() {
           />
         </div>
 
-				{scenario === 'fromLower' && (
+				{scenario === Scenario.FROM_LOWER && (
           <div>
             <label className="block text-sm font-medium text-gray-600 mb-1">
               Purity (%) or टैंच
@@ -125,9 +79,9 @@ export default function PurityMaker() {
       {results.length > 0 && (
         <>
           <p className="text-xs text-gray-400 mb-2 px-1">
-            {scenario === 'from995'
-              ? 'Filler to add to your 99.5% gold'
-              : '99.5% gold to add to your lower purity gold'}
+            {scenario === Scenario.FROM_995
+              ? 'Copper to add to your 99.5% gold'
+              : 'Pure gold to add to your lower purity gold'}
           </p>
           <div className="space-y-2">
             {results.map((r) => (
@@ -146,3 +100,4 @@ export default function PurityMaker() {
   )
 }
 
+export default PurityMaker;
