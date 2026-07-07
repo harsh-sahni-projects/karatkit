@@ -14,7 +14,8 @@ export const MIX_TARGETS = [
   { label: '14K',          purity: 14 / 24 },
 ]
 
-const HIGH_PURITY = 0.995
+// const HIGH_PURITY = 0.995
+const HIGH_PURITY = 1;
 
 /**
  * Scenario 1: User has 99.5% gold. How much filler (0% gold) to add?

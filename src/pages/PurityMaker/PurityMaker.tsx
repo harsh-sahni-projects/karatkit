@@ -47,7 +47,7 @@ function ResultRow({ r, scenario }: { r: MixResult; scenario: Scenario }) {
         <p className="text-xs text-gray-400 italic max-w-[55%] text-right">{r.note}</p>
       ) : (
         <p className={`text-base font-semibold ${valueClass}`}>
-          + {r.gramsToAdd} g <span className='font-thin text-sm'>{scenario === 'from995' ? 'silver' : 'gold'}</span>
+          + {r.gramsToAdd} g <span className='font-thin text-sm'>{scenario === 'from995' ? 'copper' : 'gold'}</span>
         </p>
       )}
     </div>
@@ -76,12 +76,12 @@ export default function PurityMaker() {
     <div className="p-4 max-w-md mx-auto">
       <h1 className="text-xl font-semibold text-gray-800 mb-1">916 Maker</h1>
       <p className="text-sm text-gray-400 mb-5">
-				{scenario === "from995" ? 'Calculate silver to add for target karat' : 'Calculate 99.5% gold to add for target karat'}
+				{scenario === "from995" ? 'Calculate copper to add for target karat' : 'Calculate gold to add for target karat'}
 			</p>
 
       <div className="flex gap-2 mb-5">
         <ScenarioButton active={scenario === 'from995'} onClick={() => setScenario('from995')}>
-          From Pure Gold <span className='text-xs'>(99.5%)</span>
+          From Pure Gold
         </ScenarioButton>
         <ScenarioButton active={scenario === 'fromLower'} onClick={() => setScenario('fromLower')}>
           From lower purity gold
@@ -99,7 +99,6 @@ export default function PurityMaker() {
           <input
             type="number"
             inputMode="decimal"
-            placeholder="e.g. 10"
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
             className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-yellow-400"
@@ -114,7 +113,6 @@ export default function PurityMaker() {
             <input
               type="number"
               inputMode="decimal"
-              placeholder="e.g. 80"
               value={purityInput}
               onChange={(e) => setPurityInput(e.target.value)}
               className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-yellow-400"
