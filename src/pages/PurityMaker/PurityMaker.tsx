@@ -53,6 +53,7 @@ const PurityMaker = () => {
             inputMode="decimal"
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             className="w-full border border-gray-300 bg-white rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-yellow-400 pr-10"
           />
           <span className="absolute right-4 top-12 -translate-y-1/2 text-lg font-light text-slate-400 pointer-events-none">g</span>
@@ -68,6 +69,7 @@ const PurityMaker = () => {
               inputMode="decimal"
               value={purityInput}
               onChange={(e) => setPurityInput(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
               className="w-full border bg-white border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-yellow-400 pr-10"
             />
             <span className="absolute right-4 top-12 -translate-y-1/2 text-sm font-medium text-slate-400 pointer-events-none">%</span>
@@ -83,7 +85,7 @@ const PurityMaker = () => {
               ? 'Copper to add to your 99.5% gold'
               : 'Pure gold to add to your lower purity gold'}
           </p>
-          <div className="space-y-2">
+          <div className="space-y-2__">
             {results.map((r) => (
               <ResultRow
                 key={r.targetLabel}
