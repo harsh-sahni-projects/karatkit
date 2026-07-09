@@ -43,9 +43,7 @@ const PurityMaker = () => {
       </div>
 
       <div className="space-y-3 mb-5">
-      
-        <div>
-          
+        <div className='relative'>
 					<label className="block text-sm font-medium text-gray-600 mb-1">
             {scenario === Scenario.FROM_995 ? 'Enter weight of Pure Gold (g)' : 'Enter weight of lower purity gold (g)'}
           </label>
@@ -55,12 +53,13 @@ const PurityMaker = () => {
             inputMode="decimal"
             value={weight}
             onChange={(e) => setWeight(e.target.value)}
-            className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            className="w-full border border-gray-300 bg-white rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-yellow-400 pr-10"
           />
+          <span className="absolute right-4 top-12 -translate-y-1/2 text-lg font-light text-slate-400 pointer-events-none">g</span>
         </div>
 
 				{scenario === Scenario.FROM_LOWER && (
-          <div>
+          <div className='relative'>
             <label className="block text-sm font-medium text-gray-600 mb-1">
               Purity (%) or टैंच
             </label>
@@ -69,8 +68,9 @@ const PurityMaker = () => {
               inputMode="decimal"
               value={purityInput}
               onChange={(e) => setPurityInput(e.target.value)}
-              className="w-full border border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-yellow-400"
+              className="w-full border bg-white border-gray-300 rounded-xl px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-yellow-400 pr-10"
             />
+            <span className="absolute right-4 top-12 -translate-y-1/2 text-sm font-medium text-slate-400 pointer-events-none">%</span>
           </div>
         )}
 
@@ -85,7 +85,12 @@ const PurityMaker = () => {
           </p>
           <div className="space-y-2">
             {results.map((r) => (
-              <ResultRow key={r.targetLabel} r={r} scenario={scenario} />
+              <ResultRow
+                key={r.targetLabel}
+                r={r}
+                scenario={scenario}
+                sourceWeight={parseFloat(weight)}
+              />
             ))}
           </div>
         </>
