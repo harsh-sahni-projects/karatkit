@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import BottomNav from './components/BottomNav/BottomNav'
 import RateCalculator from './pages/RateCalculator/RateCalculator'
-import BillMaker from './pages/BillMaker/BillMaker'
+import HallmarkMaker from './pages/HallmarkMaker/HallmarkMaker'
 import PurityMaker from './pages/PurityMaker/PurityMaker'
 import SilverBill from './pages/SilverBill/SilverBill'
 import { TABS } from './constants/tabs'
@@ -10,7 +10,7 @@ import { GoldRatesProvider } from './context/GoldRatesContext'
 
 const PAGES: Record<TabId, React.ReactElement> = {
   rate:   <RateCalculator />,
-  bill:   <BillMaker />,
+  bill:   <HallmarkMaker />,
   purity: <PurityMaker />,
   silver: <SilverBill />,
 }
