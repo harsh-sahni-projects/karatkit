@@ -1,5 +1,5 @@
 import type { MixResult } from '../../../utils/purityMix'
-import { Scenario } from '../../PurityMaker/PurityMaker.constants'
+import { Scenario } from '../PurityMaker.constants'
 
 type ResultRowProps = {
 	r: MixResult

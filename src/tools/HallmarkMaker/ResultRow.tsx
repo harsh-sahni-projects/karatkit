@@ -13,9 +13,14 @@ type ResultRowProps = {
 const ResultRow = ({ fillerDetails, sourceWeight }: ResultRowProps) => {
 	const valueClass = fillerDetails.fillerType === FILLER_TYPE.GOLD ? 'text-yellow-700' : 'text-slate-500';
 	const totalWeight = sourceWeight + fillerDetails.gramsToAdd
+	const borderClass = fillerDetails.fillerType === FILLER_TYPE.GOLD
+		? 'border-l-4 border-l-yellow-400'
+		: fillerDetails.fillerType === FILLER_TYPE.FILLER
+			? 'border-l-4 border-l-slate-400'
+			: 'border-l-4 border-l-gray-200'
 
 	return (
-		<div className="bg-white px-4 py-3 pt-5 rounded-xl__ border__ border-gray-200__">
+		<div className={`bg-white px-4 py-3 pt-5 rounded-xl__ border__ border-gray-200__ ${borderClass}`}>
 			<div className="flex items-start justify-between">
 				
 				{/* Left */}
@@ -26,7 +31,7 @@ const ResultRow = ({ fillerDetails, sourceWeight }: ResultRowProps) => {
 
 				{/* Right */}
 				{fillerDetails.fillerType === FILLER_TYPE.NONE && 
-					<p className="text-xs text-gray-400 italic max-w-[55%] text-right">{fillerDetails.fillerType}</p>
+					<p className="text-xs text-gray-300 italic max-w-[55%] text-right">Already {fillerDetails.targetLabel}</p>
 				}
 				{fillerDetails.fillerType !== FILLER_TYPE.NONE &&
 					<div className="text-right">

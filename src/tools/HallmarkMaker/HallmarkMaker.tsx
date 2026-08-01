@@ -6,6 +6,7 @@ import ResultRow from "./ResultRow";
 export default function HallmarkMaker() {
   const [weight, setWeight] = useState('');
   const [purity, setPurity] = useState('100');
+  const [showAll, setShowAll] = useState(false);
   
   const results = useMemo(() => {
     if (weight === '' || purity === '') return [];
@@ -50,9 +51,30 @@ export default function HallmarkMaker() {
           <p className="text-sm text-gray-400">Enter weight and purity to see results.</p>
         ) : (
           <div className="space-y-2">
-            {results.map((result, index) => (
+            {results.slice(0, 3).map((result, index) => (
               <ResultRow key={index} fillerDetails={result} sourceWeight={parseFloat(weight)} />
             ))}
+            {results.length > 3 && (
+              <div
+                className={`grid transition-all duration-300 ease-in-out overflow-hidden
+                  ${showAll ? 'grid-rows-[1fr] opacity-100 mt-2' : 'grid-rows-[0fr] opacity-0'}`}
+              >
+                <div className="min-h-0 space-y-2">
+                  {results.slice(3).map((result, index) => (
+                    <ResultRow key={index} fillerDetails={result} sourceWeight={parseFloat(weight)} />
+                  ))}
+                </div>
+              </div>
+            )}
+            {results.length > 3 && (
+              <button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="w-full text-center text-sm font-medium text-yellow-700 py-2 hover:underline cursor-pointer"
+              >
+                {showAll ? 'Show less' : `Show all karats (${results.length})`}
+              </button>
+            )}
           </div>
         )}
       </div>
