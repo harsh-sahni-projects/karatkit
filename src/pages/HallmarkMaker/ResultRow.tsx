@@ -1,0 +1,46 @@
+import { FILLER_TYPE } from './constants'
+
+type ResultRowProps = {
+	fillerDetails: {
+		gramsToAdd: number,
+		fillerType: FILLER_TYPE,
+		targetLabel: string,
+		targetPurity: number,
+	},
+	sourceWeight: number,
+}
+
+const ResultRow = ({ fillerDetails, sourceWeight }: ResultRowProps) => {
+	const valueClass = fillerDetails.fillerType === FILLER_TYPE.GOLD ? 'text-yellow-700' : 'text-slate-500';
+	const totalWeight = sourceWeight + fillerDetails.gramsToAdd
+
+	return (
+		<div className="bg-white px-4 py-3 pt-5 rounded-xl__ border__ border-gray-200__">
+			<div className="flex items-start justify-between">
+				
+				{/* Left */}
+				<section>
+					<p className="text-sm font-medium text-gray-800">{fillerDetails.targetLabel}</p>
+					<p className="text-xs text-gray-400">{fillerDetails.targetPurity.toFixed(2)}%</p>
+				</section>
+
+				{/* Right */}
+				{fillerDetails.fillerType === FILLER_TYPE.NONE && 
+					<p className="text-xs text-gray-400 italic max-w-[55%] text-right">{fillerDetails.fillerType}</p>
+				}
+				{fillerDetails.fillerType !== FILLER_TYPE.NONE &&
+					<div className="text-right">
+						<p className={`text-base font-semibold ${valueClass} mb-2`}>
+							+ {fillerDetails.gramsToAdd} g <span className='font-thin text-sm'>{fillerDetails.fillerType === FILLER_TYPE.FILLER ? 'filler' : 'gold'}</span>
+						</p>
+						<p className="inline-flex items-center mt-1 px-2 py-0.5 rounded-md bg-green-50 text-indigo-600 text-xs">
+							Total: {sourceWeight}g + {fillerDetails.gramsToAdd}g = {totalWeight.toFixed(3)} g
+						</p>
+					</div>
+				}
+
+			</div>
+		</div>
+	)
+}
+export default ResultRow;
